@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMAseprite_read",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMAseprite_read",
+  "parent":{"name":"GMAseprite","path":"folders/GMAseprite.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,17 @@
+GMAseprite's code is all its own. The only files of other people are test files, in source/GMAseprite_gml/datafiles/test/asefile/.
+
+- The reader for .aseprite and .ase files was written from Aseprite's public description of its file format
+  (docs/ase-file-specs.md in Aseprite's repository).
+- The way layers are mixed (blend modes, opacity, the order of layers and cels) gives the same dots as Aseprite. To learn its
+  arithmetic, the public description of the format and Aseprite's public source code were read; no code was copied.
+- The zlib unpacker was written from the public descriptions of the format (RFC 1950 and 1951).
+- The test files, the demo's knight and window, and the reference pictures in source/GMAseprite_gml/datafiles/test/ref come
+  out of the Python programs in tools/. They have the licence of this repository.
+
+- source/GMAseprite_gml/datafiles/test/asefile/: the test files of the Rust crate asefile, with the pictures Aseprite exported
+  from them (turned into packed RGBA), copied by tools/import_asefile_samples.py. https://github.com/alpine-alpaca/asefile
+  MIT licence, Copyright (c) 2020 Alpine Alpaca Games; the full licence is in license_asefile.txt in that folder. They are
+  used only by the self-test, never by a game.
+
+Aseprite is a program of its own, by Igara Studio: https://www.aseprite.org. It has its own licence and is not part of this
+repository. Files you make with Aseprite are yours. GMAseprite isn't made or endorsed by Igara Studio or by YoYo Games.
