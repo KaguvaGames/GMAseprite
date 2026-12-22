@@ -604,6 +604,16 @@ function test_speed() {
     for (f = 0; f < m.frame_count; f++) { b = aseprite_frame_buffer(m, f); buffer_delete(b); }
     test_log("     24x24, 19 frames of blend modes: " + string(round((get_timer() - t0) / 1000)) + " ms");
     aseprite_free(m);
+    // the biggest test file (525 KB, uncompressed cels): load, then compose its first frame
+    t0 = get_timer();
+    m = aseprite_load("test/asefile/blend_addition.aseprite");
+    t1 = get_timer();
+    if (test_ok(m != undefined, "biggest file loads")) {
+        b = aseprite_frame_buffer(m, 0); buffer_delete(b);
+        test_log("     biggest test file (525 KB, " + string(m.width) + "x" + string(m.height) + ", " + string(array_length(m.layers)) + " layers): load "
+            + string(round((t1 - t0) / 1000)) + " ms, first frame " + string(round((get_timer() - t1) / 1000)) + " ms");
+        aseprite_free(m);
+    }
     sprite_delete(spr);
     aseprite_free(a);
 }

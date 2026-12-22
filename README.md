@@ -41,7 +41,7 @@ Open `source/GMAseprite_gml/GMAseprite.yyp` and run it. A knight from `datafiles
 
 ## Tested
 
-The self-test checks 3,592 things: every part of the format, every blend mode at many opacities, every tag direction,
+The self-test checks about 3,600 things: every part of the format, every blend mode at many opacities, every tag direction,
 9-slices drawn by GameMaker, damaged files, live reload, and pictures compared pixel by pixel. All platforms give the same
 pixels.
 
@@ -53,8 +53,23 @@ pixels.
 | HTML5 (Microsoft Edge, headless) | 3577 passed, 0 failed |
 | Android (emulator, Android 15, arm64) | 3577 passed, 0 failed |
 | iOS (simulator, iOS 27.2) | 3577 passed, 0 failed |
+| **iPhone 13** (real phone), VM and YYC | 3578 passed, 0 failed (both) |
+| **Pixel 9** (real phone, Android 17), VM | 3578 passed, 0 failed |
 
-Browsers and phones run 15 fewer checks: live reload is for desktop only. No real phone was tried.
+Browsers and phones run 15 fewer checks: live reload is for desktop only. The real phones ran one check more (the
+biggest file loads), added for their timing.
+
+Still untested: Android with YYC, older or slower phones, and live reload on Linux desktops other than Ubuntu.
+
+Times on the real phones:
+
+| | iPhone 13 VM | iPhone 13 YYC | Pixel 9 VM |
+|---|---|---|---|
+| Biggest test file (525 KB, 256x256): load | 4 ms | 1 ms | 2 ms |
+| Same file, compose the first frame | 751 ms | 202 ms | 865 ms |
+| 128x128, 6 layers: compose all 8 frames | 1563 ms | 449 ms | 1843 ms |
+
+Loading is quick; composing frames is the slow part. Do it when a file loads, not every step.
 
 **What the pictures are compared with.** The results were **not** compared with Aseprite itself: we don't use it. They
 were compared with:
@@ -66,8 +81,7 @@ were compared with:
   colour formats. GMAseprite and our Python renderer both match all 36. Three of asefile's pictures are left out: the Hue
   and Saturation modes, which Aseprite 1.3 computes differently from 1.2.25. GMAseprite follows 1.3.
 
-Time on Windows (GameMaker's VM) for a 128x128 file with 6 layers and 8 frames: about 0.5 s a frame to compose, which
-is fine when a file loads or reloads, not every step. Make sprites once and draw them; don't compose frames each step.
+On Windows (GameMaker's VM) composing that 128x128 file takes about 0.5 s a frame. Make sprites once and draw them.
 
 Set **Interpolate colours between pixels** off in Game Options, or stretched pixel art (9-slices too) comes out blurred.
 
