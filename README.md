@@ -31,6 +31,20 @@ draw_sprite_stretched(panel, 0, 20, 20, 300, 120);
 
 All functions: [docs/API.md](docs/API.md).
 
+## When to use it
+
+**A good choice for:**
+
+- Seeing your art change in the running game as soon as you save it in Aseprite, on a computer.
+- Mods and downloaded characters that come as Aseprite files, with their tags, layers and slices.
+- Colour swaps and layers that you show or hide while the game runs.
+
+**Better with something else:**
+
+- Finished art that never changes: export a sprite sheet and import it as a normal sprite, so nothing is built while loading.
+- Many big files on phones: putting together 8 frames of 128 x 128 with 6 layers took 1.8 s on a Pixel 9.
+- Only frames, tags and slices: Juju Adams' AsepriteReader also reads these files in GML, so look at both.
+
 ## The demo
 
 Open `source/GMAseprite_gml/GMAseprite.yyp` and run it. A knight from `datafiles/demo/hero.aseprite` walks and attacks with the tags of the file. It has a multiply shadow layer, a hat layer hidden in the file, three palettes and a hit box slice that changes per frame. Next to it is a window from a 9-slice that changes size.
