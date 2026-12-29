@@ -54,7 +54,7 @@ matches 36 of those 39 pictures. The other three are hue and saturation, which A
 - Locals named `depth`, `speed`, `x`, `y` or `layer` don't compile in scripts ("cannot redeclare a builtin variable").
 - `option_*_interpolate_pixels` must be off for pixel art: stretched 9-slices came out blurred.
 
-## Machines (Kaguva Games' own set-up)
+## Machines (Kaguva's own set-up)
 
 Builds went through the shared queues of the test machines (Windows PC, Mac mini with the iOS simulator and the Android
 emulator, an Ubuntu VM). The Mac's simulator list has a device-specific iOS runtime (`iOS-27-2-iPhone19-4`):

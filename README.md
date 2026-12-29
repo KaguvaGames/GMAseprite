@@ -108,11 +108,11 @@ GameMaker itself can't read Aseprite files while a game runs: `sprite_add` takes
 
 ## Support
 
-GMAseprite is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMAseprite is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licence
 
-Free for any purpose, also in games you sell, with one line in the credits: "Uses GMAseprite by Kaguva Games". See [LICENSE](LICENSE).
+Free for any purpose, also in games you sell, with one line in the credits: "Uses GMAseprite by Kaguva". See [LICENSE](LICENSE).
 
 GMAseprite isn't made or endorsed by Igara Studio, the makers of Aseprite, or by YoYo Games. Aseprite is a program of its own. No part of it is in here: see [LICENSE-THIRD-PARTY.txt](LICENSE-THIRD-PARTY.txt).

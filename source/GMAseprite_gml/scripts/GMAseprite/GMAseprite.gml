@@ -1,5 +1,5 @@
 // GMAseprite: Aseprite files (.aseprite, .ase) loaded while the game runs. Every function starts with aseprite_.
-// Free, also in games you sell, with one line in the credits: "Uses GMAseprite by Kaguva Games". See LICENSE.
+// Free, also in games you sell, with one line in the credits: "Uses GMAseprite by Kaguva". See LICENSE.
 // GMAseprite isn't made or endorsed by Igara Studio, the makers of Aseprite, or by YoYo Games.
 
 #macro ASEPRITE_VERSION "1.0.0"
